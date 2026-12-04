@@ -30,16 +30,19 @@ class Program
             //Switch choice base on user selection
             switch (choice)
             {
+                //Breathing Activity
                 case 1:
                     BreathingActivity breathing = new BreathingActivity();
                     breathing.Run();
                     break;
 
+                //Reflecting Activity
                 case 2:
                     ReflectingActivity reflecting = new ReflectingActivity();
                     reflecting.Run();
                     break;
 
+                //Listing Activity
                 case 3:
                     ListingActivity listing = new ListingActivity();
                     listing.Run();
@@ -52,10 +55,12 @@ class Program
                     gratitude.Run();
                     break;
 
+                //Quit
                 case 5:
                     Console.WriteLine("Thank you for using the Mindfulness Program!");
                     break;
 
+                //Wrong Choice
                 default:
                     Console.WriteLine("Invalid choice. Please select 1, 2, 3, 4 or 5.");
                     break;
