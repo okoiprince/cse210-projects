@@ -6,7 +6,7 @@ class Program
     {
        int choice = 0;
 
-        while (choice != 4)
+        while (choice != 5)
         {
             Console.Clear();
 
@@ -14,7 +14,8 @@ class Program
             Console.WriteLine("  1. Start breathing activity");
             Console.WriteLine("  2. Start reflecting activity");
             Console.WriteLine("  3. Start listing activity");
-            Console.WriteLine("  4. Quit");
+            Console.WriteLine("  4. Start gratitude activity");
+            Console.WriteLine("  5. Quit");
             Console.Write("Select a choice from the menu: ");
 
             if (!int.TryParse(Console.ReadLine(), out choice))
@@ -44,16 +45,23 @@ class Program
                     listing.Run();
                     break;
 
+                //Exceed Requirements, Added Another kind of Activity, Things to be grateful for.
+
                 case 4:
+                    GratitudeActivity gratitude = new GratitudeActivity();
+                    gratitude.Run();
+                    break;
+
+                case 5:
                     Console.WriteLine("Thank you for using the Mindfulness Program!");
                     break;
 
                 default:
-                    Console.WriteLine("Invalid choice. Please select 1, 2, 3 or 4.");
+                    Console.WriteLine("Invalid choice. Please select 1, 2, 3, 4 or 5.");
                     break;
             }
 
-            if (choice >= 1 && choice <= 3)
+            if (choice >= 1 && choice <= 4)
             {
                 Console.WriteLine();
                 Console.WriteLine("Press Enter to return to the menu.");
