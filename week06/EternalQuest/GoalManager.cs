@@ -6,6 +6,9 @@ public class GoalManager
 {
     private List<Goal> _goals;
     private int _score;
+    private int _streakDays = 0;
+    private DateTime _lastRecordedDate = DateTime.MinValue;
+    private List<string> _badges = new List<string>();
 
     public GoalManager()
     {
@@ -206,5 +209,39 @@ public class GoalManager
             }
         }
         Console.WriteLine("Goals loaded successfully!\n");
+    }
+
+    private void CheckAndAwardBadges(Goal recordedGoal)
+    {
+        if (!_badges.Contains("First Step") && _score > 0)
+            _badges.Add("First Step");
+
+        if (!_badges.Contains("Thousand Club") && _score >= 1000)
+            _badges.Add("Thousand Club");
+
+        if (!_badges.Contains("Finisher") && recordedGoal.IsComplete())
+            _badges.Add("Finisher");
+
+        if (!_badges.Contains("Iron Will") && _streakDays >= 3)
+            _badges.Add("Iron Will (3-Day Streak)");
+    }
+
+    private int ApplyStreakBonus(int basePoints)
+    {
+        if (basePoints <= 0) return basePoints; // No bonus on negative goals
+
+        DateTime today = DateTime.Today;
+        if (_lastRecordedDate == today.AddDays(-1))
+        {
+            _streakDays++;
+        }
+        else if (_lastRecordedDate != today)
+        {
+            _streakDays = 1;
+        }
+        _lastRecordedDate = today;
+
+        double multiplier = 1.0 + Math.Min(_streakDays * 0.10, 0.50);
+        return (int)Math.Round(basePoints * multiplier);
     }
 }
