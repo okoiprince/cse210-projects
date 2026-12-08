@@ -3,6 +3,7 @@ public class Cycling : Activity
 {
     private double _speed;
 
+    //Cycling Constructor extends from the base activity class
     public Cycling(DateTime date, int length, double speed) : base(date, length)
     {
         _speed = speed;

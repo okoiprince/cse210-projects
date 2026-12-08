@@ -7,6 +7,7 @@ public abstract class Activity
     private DateTime _date;
     private int _length;
 
+    //Parent or Base Constructor for the parent class
     public Activity (DateTime date, int length)
     {
         _date = date;

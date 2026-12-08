@@ -3,6 +3,7 @@ public class Swimming : Activity
 {
     private int _laps;
 
+    //Swimming Constructor 
     public Swimming(DateTime date, int length, int laps) : base(date, length)
     {
         _laps = laps;
