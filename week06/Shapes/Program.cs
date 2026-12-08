@@ -4,7 +4,10 @@ class Program
 {
     static void Main(string[] args)
     {
+        //List to hold shapes
         List<Shape> shapes = new List<Shape>();
+
+        //Objects of each shapes
 
         Square square = new Square("Yellow", 5);
         shapes.Add(square);
@@ -14,7 +17,8 @@ class Program
 
         Circle circle = new Circle("Blue", 6);
         shapes.Add(circle);
-
+        
+        //Iterate through each shapes
         foreach (Shape s in shapes)
         {
             string color = s.GetColor();
