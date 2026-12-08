@@ -23,22 +23,31 @@ public abstract class Activity
         return _length;
     }
 
-    //Abstract Method to be Overriden
-    public abstract double GetDistance();
+    //Create Virtual Method to be Overridden in Derived Classes
+    public virtual double GetDistance()
+    {
+        return 0;
+    }
 
-    public abstract double GetSpeed();
+    public virtual double GetSpeed()
+    {
+        return 0;
+    }
 
-    public abstract double GetPace();
+    public virtual double GetPace()
+    {
+        return 0;
+    }
 
     public abstract string GetActivityType();
 
     //Get the summary record
     public string GetSummary()
     {
-        return $"{_date.ToString("dd MMM yyyy", CultureInfo.InvariantCulture)} " +
-        $"{GetActivityType()} ({_length} min): " +
-        $"Distance: {GetDistance():0.0} km, " +
-        $"Speed: {GetSpeed():0.0} kph, " +
-        $"Pace: {GetPace():0.##} min per km";
+        return $"{_date.ToString("dd MMM yyyy")} " +
+            $"{GetActivityType()} ({_length} min): " +
+            $"Distance: {GetDistance():0.0} km, " +
+            $"Speed: {GetSpeed():0.0} kph, " +
+            $"Pace: {GetPace():0.##} min per km";
     }
 }
